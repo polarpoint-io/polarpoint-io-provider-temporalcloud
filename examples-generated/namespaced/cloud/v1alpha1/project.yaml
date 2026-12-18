@@ -1,0 +1,15 @@
+apiVersion: cloud.temporalcloud.m.crossplane.io/v1alpha1
+kind: Project
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cloud/v1alpha1/project
+  labels:
+    testing.upbound.io/example-name: payments
+  name: payments
+  namespace: crossplane-system
+spec:
+  forProvider:
+    description: Namespaces and resources owned by the Payments team.
+    displayName: payments
+    projectLifecycle:
+      enableDeleteProtection: false

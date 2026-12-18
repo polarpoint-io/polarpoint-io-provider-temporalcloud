@@ -1,0 +1,33 @@
+apiVersion: namespace.temporalcloud.crossplane.io/v1alpha1
+kind: SearchAttribute
+metadata:
+  annotations:
+    meta.upbound.io/example-id: namespace/v1alpha1/searchattribute
+  labels:
+    testing.upbound.io/example-name: custom_search_attribute
+  name: custom-search-attribute
+spec:
+  forProvider:
+    name: CustomSearchAttribute
+    namespaceIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: terraform
+    type: Text
+
+---
+
+apiVersion: namespace.temporalcloud.crossplane.io/v1alpha1
+kind: TemporalNamespace
+metadata:
+  annotations:
+    meta.upbound.io/example-id: namespace/v1alpha1/searchattribute
+  labels:
+    testing.upbound.io/example-name: terraform
+  name: terraform
+spec:
+  forProvider:
+    acceptedClientCa: ${base64encode(file("${path.module}/ca.pem"))}
+    name: terraform-with-search-attributes
+    regions:
+    - aws-us-east-1
+    retentionDays: 14

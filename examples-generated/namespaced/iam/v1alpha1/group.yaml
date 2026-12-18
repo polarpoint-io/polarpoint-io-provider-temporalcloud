@@ -1,0 +1,49 @@
+apiVersion: iam.temporalcloud.m.crossplane.io/v1alpha1
+kind: Group
+metadata:
+  annotations:
+    meta.upbound.io/example-id: iam/v1alpha1/group
+  labels:
+    testing.upbound.io/example-name: namespace_admin_group
+  name: namespace-admin-group
+  namespace: crossplane-system
+spec:
+  forProvider:
+    name: developers
+
+---
+
+apiVersion: iam.temporalcloud.m.crossplane.io/v1alpha1
+kind: GroupAccess
+metadata:
+  annotations:
+    meta.upbound.io/example-id: iam/v1alpha1/group
+  labels:
+    testing.upbound.io/example-name: namespace_admin_group_access
+  name: namespace-admin-group-access
+  namespace: crossplane-system
+spec:
+  forProvider:
+    accountAccess: developer
+    namespaceAccesses:
+    - namespaceId: ${temporalcloud_namespace.namespace.id}
+      permission: admin
+
+---
+
+apiVersion: namespace.temporalcloud.m.crossplane.io/v1alpha1
+kind: TemporalNamespace
+metadata:
+  annotations:
+    meta.upbound.io/example-id: iam/v1alpha1/group
+  labels:
+    testing.upbound.io/example-name: namespace
+  name: namespace
+  namespace: crossplane-system
+spec:
+  forProvider:
+    acceptedClientCa: ${base64encode(file("${path.module}/ca.pem"))}
+    name: terraform
+    regions:
+    - aws-us-east-1
+    retentionDays: 14

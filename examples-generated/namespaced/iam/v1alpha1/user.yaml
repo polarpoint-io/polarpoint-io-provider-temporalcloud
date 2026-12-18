@@ -1,0 +1,47 @@
+apiVersion: iam.temporalcloud.m.crossplane.io/v1alpha1
+kind: User
+metadata:
+  annotations:
+    meta.upbound.io/example-id: iam/v1alpha1/user
+  labels:
+    testing.upbound.io/example-name: global_admin
+  name: global-admin
+  namespace: crossplane-system
+spec:
+  forProvider:
+    accountAccess: admin
+    email: admin@yourdomain.com
+
+---
+
+apiVersion: namespace.temporalcloud.m.crossplane.io/v1alpha1
+kind: TemporalNamespace
+metadata:
+  annotations:
+    meta.upbound.io/example-id: iam/v1alpha1/user
+  labels:
+    testing.upbound.io/example-name: namespace
+  name: namespace
+  namespace: crossplane-system
+spec:
+  forProvider:
+    acceptedClientCa: ${base64encode(file("${path.module}/ca.pem"))}
+    name: terraform
+    regions:
+    - aws-us-east-1
+    retentionDays: 14
+
+---
+
+apiVersion: cloud.temporalcloud.m.crossplane.io/v1alpha1
+kind: Project
+metadata:
+  annotations:
+    meta.upbound.io/example-id: iam/v1alpha1/user
+  labels:
+    testing.upbound.io/example-name: payments
+  name: payments
+  namespace: crossplane-system
+spec:
+  forProvider:
+    displayName: payments

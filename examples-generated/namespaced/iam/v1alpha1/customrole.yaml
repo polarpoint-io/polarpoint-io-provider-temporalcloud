@@ -1,0 +1,20 @@
+apiVersion: iam.temporalcloud.m.crossplane.io/v1alpha1
+kind: CustomRole
+metadata:
+  annotations:
+    meta.upbound.io/example-id: iam/v1alpha1/customrole
+  labels:
+    testing.upbound.io/example-name: example_custom_role
+  name: example-custom-role
+  namespace: crossplane-system
+spec:
+  forProvider:
+    description: Example custom role created with Terraform.
+    name: terraform-example-custom-role
+    permissions:
+    - actions:
+      - cloud.account.get
+      resources:
+        allowAll: true
+        resourceIds: []
+        resourceType: accounts

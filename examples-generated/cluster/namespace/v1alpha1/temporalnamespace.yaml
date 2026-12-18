@@ -1,0 +1,32 @@
+apiVersion: namespace.temporalcloud.crossplane.io/v1alpha1
+kind: TemporalNamespace
+metadata:
+  annotations:
+    meta.upbound.io/example-id: namespace/v1alpha1/temporalnamespace
+  labels:
+    testing.upbound.io/example-name: terraform
+  name: terraform
+spec:
+  forProvider:
+    acceptedClientCa: ${base64encode(file("${path.module}/ca.pem"))}
+    description: Example namespace description
+    name: terraform
+    namespaceLifecycle:
+      enableDeleteProtection: true
+    regions:
+    - aws-us-east-1
+    retentionDays: 14
+
+---
+
+apiVersion: cloud.temporalcloud.crossplane.io/v1alpha1
+kind: Project
+metadata:
+  annotations:
+    meta.upbound.io/example-id: namespace/v1alpha1/temporalnamespace
+  labels:
+    testing.upbound.io/example-name: payments
+  name: payments
+spec:
+  forProvider:
+    displayName: payments

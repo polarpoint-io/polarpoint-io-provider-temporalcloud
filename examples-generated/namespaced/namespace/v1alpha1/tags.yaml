@@ -1,0 +1,40 @@
+apiVersion: namespace.temporalcloud.m.crossplane.io/v1alpha1
+kind: Tags
+metadata:
+  annotations:
+    meta.upbound.io/example-id: namespace/v1alpha1/tags
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+  namespace: crossplane-system
+spec:
+  forProvider:
+    namespaceIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+    tags:
+      environment: production
+      project: temporal-workflows
+      team: backend
+    timeouts:
+    - create: 10m
+      delete: 5m
+
+---
+
+apiVersion: namespace.temporalcloud.m.crossplane.io/v1alpha1
+kind: TemporalNamespace
+metadata:
+  annotations:
+    meta.upbound.io/example-id: namespace/v1alpha1/tags
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+  namespace: crossplane-system
+spec:
+  forProvider:
+    apiKeyAuth: true
+    name: example-namespace
+    regions:
+    - aws-us-west-2
+    retentionDays: 14

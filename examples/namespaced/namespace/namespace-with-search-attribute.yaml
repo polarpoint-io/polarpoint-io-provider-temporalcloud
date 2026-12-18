@@ -1,0 +1,38 @@
+# A Temporal Cloud namespace authenticated by API key, with a search attribute
+# that references it. The namespace's external name becomes "<name>.<account-id>"
+# once Temporal Cloud has created it, and the search attribute picks that up
+# through namespaceIdRef.
+apiVersion: namespace.temporalcloud.m.crossplane.io/v1alpha1
+kind: TemporalNamespace
+metadata:
+  name: orders
+  namespace: crossplane-system
+spec:
+  forProvider:
+    name: orders
+    regions:
+      - aws-us-east-1
+    retentionDays: 14
+    apiKeyAuth: true
+    description: Order processing workflows
+    namespaceLifecycle:
+      # Must be false before the namespace can be deleted.
+      enableDeleteProtection: false
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: default
+---
+apiVersion: namespace.temporalcloud.m.crossplane.io/v1alpha1
+kind: SearchAttribute
+metadata:
+  name: orders-customer-id
+  namespace: crossplane-system
+spec:
+  forProvider:
+    name: CustomerId
+    type: keyword
+    namespaceIdRef:
+      name: orders
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: default

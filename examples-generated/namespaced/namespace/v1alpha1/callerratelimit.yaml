@@ -1,0 +1,73 @@
+apiVersion: namespace.temporalcloud.m.crossplane.io/v1alpha1
+kind: CallerRateLimit
+metadata:
+  annotations:
+    meta.upbound.io/example-id: namespace/v1alpha1/callerratelimit
+  labels:
+    testing.upbound.io/example-name: default
+  name: default
+  namespace: crossplane-system
+spec:
+  forProvider:
+    namespaceDefault:
+      rps: 100
+    namespaceIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: mynamespace
+
+---
+
+apiVersion: namespace.temporalcloud.m.crossplane.io/v1alpha1
+kind: TemporalNamespace
+metadata:
+  annotations:
+    meta.upbound.io/example-id: namespace/v1alpha1/callerratelimit
+  labels:
+    testing.upbound.io/example-name: caller_0
+  name: caller-0
+  namespace: crossplane-system
+spec:
+  forProvider:
+    apiKeyAuth: true
+    name: terraform-caller-0
+    regions:
+    - aws-us-east-1
+    retentionDays: 14
+
+---
+
+apiVersion: namespace.temporalcloud.m.crossplane.io/v1alpha1
+kind: TemporalNamespace
+metadata:
+  annotations:
+    meta.upbound.io/example-id: namespace/v1alpha1/callerratelimit
+  labels:
+    testing.upbound.io/example-name: caller_50
+  name: caller-50
+  namespace: crossplane-system
+spec:
+  forProvider:
+    apiKeyAuth: true
+    name: terraform-caller-50
+    regions:
+    - aws-us-east-1
+    retentionDays: 14
+
+---
+
+apiVersion: namespace.temporalcloud.m.crossplane.io/v1alpha1
+kind: TemporalNamespace
+metadata:
+  annotations:
+    meta.upbound.io/example-id: namespace/v1alpha1/callerratelimit
+  labels:
+    testing.upbound.io/example-name: mynamespace
+  name: mynamespace
+  namespace: crossplane-system
+spec:
+  forProvider:
+    apiKeyAuth: true
+    name: terraform-target-namespace
+    regions:
+    - aws-us-east-1
+    retentionDays: 14

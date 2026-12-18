@@ -1,0 +1,59 @@
+apiVersion: iam.temporalcloud.crossplane.io/v1alpha1
+kind: GroupMembers
+metadata:
+  annotations:
+    meta.upbound.io/example-id: iam/v1alpha1/groupmembers
+  labels:
+    testing.upbound.io/example-name: admin_group_members
+  name: admin-group-members
+spec:
+  forProvider:
+    groupIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: admin_group
+    usersRefs:
+    - name: reader
+
+---
+
+apiVersion: iam.temporalcloud.crossplane.io/v1alpha1
+kind: Group
+metadata:
+  annotations:
+    meta.upbound.io/example-id: iam/v1alpha1/groupmembers
+  labels:
+    testing.upbound.io/example-name: admin_group
+  name: admin-group
+spec:
+  forProvider:
+    name: admins
+
+---
+
+apiVersion: iam.temporalcloud.crossplane.io/v1alpha1
+kind: GroupAccess
+metadata:
+  annotations:
+    meta.upbound.io/example-id: iam/v1alpha1/groupmembers
+  labels:
+    testing.upbound.io/example-name: admin_group_access
+  name: admin-group-access
+spec:
+  forProvider:
+    accountAccess: admin
+    group_id: ${temporalcloud_group.admin_group.id}
+
+---
+
+apiVersion: iam.temporalcloud.crossplane.io/v1alpha1
+kind: User
+metadata:
+  annotations:
+    meta.upbound.io/example-id: iam/v1alpha1/groupmembers
+  labels:
+    testing.upbound.io/example-name: reader
+  name: reader
+spec:
+  forProvider:
+    accountAccess: reader
+    email: reader@yourdomain.com

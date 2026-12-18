@@ -1,0 +1,30 @@
+apiVersion: iam.temporalcloud.crossplane.io/v1alpha1
+kind: APIKey
+metadata:
+  annotations:
+    meta.upbound.io/example-id: iam/v1alpha1/apikey
+  labels:
+    testing.upbound.io/example-name: global_apikey
+  name: global-apikey
+spec:
+  forProvider:
+    disabled: false
+    displayName: admin
+    expiryTime: "2024-11-01T00:00:00Z"
+    ownerId: ${temporalcloud_service_account.global_service_account.id}
+    ownerType: service-account
+
+---
+
+apiVersion: iam.temporalcloud.crossplane.io/v1alpha1
+kind: ServiceAccount
+metadata:
+  annotations:
+    meta.upbound.io/example-id: iam/v1alpha1/apikey
+  labels:
+    testing.upbound.io/example-name: global_service_account
+  name: global-service-account
+spec:
+  forProvider:
+    accountAccess: Admin
+    name: admin

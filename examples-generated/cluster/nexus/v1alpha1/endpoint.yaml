@@ -1,0 +1,98 @@
+apiVersion: nexus.temporalcloud.crossplane.io/v1alpha1
+kind: Endpoint
+metadata:
+  annotations:
+    meta.upbound.io/example-id: nexus/v1alpha1/endpoint
+  labels:
+    testing.upbound.io/example-name: nexus_endpoint
+  name: nexus-endpoint
+spec:
+  forProvider:
+    allowedCallerNamespaces:
+    - ${temporalcloud_namespace.caller_namespace.id}
+    - ${temporalcloud_namespace.caller_namespace_2.id}
+    descriptionSecretRef:
+      key: example-key
+      name: example-secret
+      namespace: upbound-system
+    name: terraform-nexus-endpoint
+    workerTarget:
+      namespaceId: ${temporalcloud_namespace.target_namespace.id}
+      taskQueue: terraform-task-queue
+
+---
+
+apiVersion: namespace.temporalcloud.crossplane.io/v1alpha1
+kind: TemporalNamespace
+metadata:
+  annotations:
+    meta.upbound.io/example-id: nexus/v1alpha1/endpoint
+  labels:
+    testing.upbound.io/example-name: caller_namespace
+  name: caller-namespace
+spec:
+  forProvider:
+    apiKeyAuth: true
+    name: terraform-caller-namespace
+    regions:
+    - aws-us-east-1
+    retentionDays: 14
+    timeouts:
+    - create: 10m
+      delete: 10m
+
+---
+
+apiVersion: namespace.temporalcloud.crossplane.io/v1alpha1
+kind: TemporalNamespace
+metadata:
+  annotations:
+    meta.upbound.io/example-id: nexus/v1alpha1/endpoint
+  labels:
+    testing.upbound.io/example-name: caller_namespace_2
+  name: caller-namespace-2
+spec:
+  forProvider:
+    apiKeyAuth: true
+    name: terraform-caller-namespace-2
+    regions:
+    - gcp-us-central1
+    retentionDays: 14
+    timeouts:
+    - create: 10m
+      delete: 10m
+
+---
+
+apiVersion: namespace.temporalcloud.crossplane.io/v1alpha1
+kind: TemporalNamespace
+metadata:
+  annotations:
+    meta.upbound.io/example-id: nexus/v1alpha1/endpoint
+  labels:
+    testing.upbound.io/example-name: target_namespace
+  name: target-namespace
+spec:
+  forProvider:
+    apiKeyAuth: true
+    name: terraform-target-namespace
+    regions:
+    - aws-us-west-2
+    retentionDays: 14
+    timeouts:
+    - create: 10m
+      delete: 10m
+
+---
+
+apiVersion: cloud.temporalcloud.crossplane.io/v1alpha1
+kind: Project
+metadata:
+  annotations:
+    meta.upbound.io/example-id: nexus/v1alpha1/endpoint
+  labels:
+    testing.upbound.io/example-name: payments
+  name: payments
+spec:
+  forProvider:
+    displayName: payments

@@ -1,0 +1,17 @@
+apiVersion: cloud.temporalcloud.m.crossplane.io/v1alpha1
+kind: AuditLogSink
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cloud/v1alpha1/auditlogsink
+  labels:
+    testing.upbound.io/example-name: kinesis_sink
+  name: kinesis-sink
+  namespace: crossplane-system
+spec:
+  forProvider:
+    enabled: true
+    kinesis:
+      destinationUri: arn:aws:kinesis:us-east-1:123456789012:stream/my-audit-stream
+      region: us-east-1
+      roleName: TemporalCloudKinesisRole
+    sinkName: my-kinesis-sink
