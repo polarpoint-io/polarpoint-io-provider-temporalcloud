@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 400" width="1280" height="400" role="img" aria-labelledby="t d">
+  <title id="t">provider-temporalcloud</title>
+  <desc id="d">Banner for provider-temporalcloud, an unofficial Crossplane provider for managing Temporal Cloud namespaces, users and API keys as Kubernetes objects.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b0b14"/>
+      <stop offset="1" stop-color="#231a4a"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#a78bfa"/>
+      <stop offset="1" stop-color="#34d399"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity="0.04"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="400" fill="url(#bg)"/>
+  <rect width="1280" height="400" fill="url(#grid)"/>
+
+  <!-- Reconcile loop around a workflow: desired state flows into a chain of workflow steps across regions -->
+  <g transform="translate(1010 200)" fill="none" stroke-linecap="round">
+    <circle r="140" stroke="url(#accent)" stroke-width="3" stroke-dasharray="6 10" opacity="0.6"/>
+    <path d="M -99 -99 A 140 140 0 0 1 121 70" stroke="url(#accent)" stroke-width="6"/>
+    <path d="M 111 63 L 121 70 L 125 58" stroke="#34d399" stroke-width="6" stroke-linejoin="round"/>
+    <!-- workflow steps: start, activity, timer, done -->
+    <g stroke-width="3">
+      <line x1="-76" y1="0" x2="-44" y2="0" stroke="#a78bfa"/>
+      <line x1="-12" y1="0" x2="12" y2="0" stroke="#c4b5fd"/>
+      <line x1="44" y1="0" x2="76" y2="0" stroke="#34d399"/>
+      <circle cx="-92" cy="0" r="16" fill="#0b0b14" stroke="#a78bfa"/>
+      <rect x="-44" y="-20" width="32" height="40" rx="8" fill="#0b0b14" stroke="#c4b5fd"/>
+      <rect x="12" y="-20" width="32" height="40" rx="8" fill="#0b0b14" stroke="url(#accent)"/>
+      <circle cx="92" cy="0" r="16" fill="#0b0b14" stroke="#34d399"/>
+    </g>
+    <g stroke-width="2.5" stroke-linejoin="round">
+      <path d="M -97 -7 L -84 0 L -97 7 Z" stroke="#a78bfa"/>
+      <path d="M -36 -6 h 16 M -36 0 h 16 M -36 6 h 10" stroke="#e0e7ff"/>
+      <circle cx="28" cy="0" r="9" stroke="#e0e7ff"/>
+      <path d="M 28 -5 V 0 L 32 3" stroke="#e0e7ff"/>
+      <path d="M 85 1 L 90 6 L 100 -5" stroke="#34d399" stroke-width="3.5"/>
+    </g>
+    <!-- YAML document feeding the loop -->
+    <g transform="translate(-40 -96)">
+      <rect x="0" y="0" width="80" height="50" rx="8" fill="#0b0b14" stroke="#a78bfa" stroke-width="2" opacity="0.95"/>
+      <g stroke="#94a3b8" stroke-width="3">
+        <line x1="12" y1="15" x2="52" y2="15"/>
+        <line x1="22" y1="26" x2="66" y2="26"/>
+        <line x1="22" y1="37" x2="56" y2="37"/>
+      </g>
+    </g>
+    <line x1="0" y1="-46" x2="0" y2="-22" stroke="#a78bfa" stroke-width="2" stroke-dasharray="3 4"/>
+    <!-- namespaces replicated across regions -->
+    <g transform="translate(0 82)" stroke-width="2">
+      <circle cx="-44" r="10" fill="#0b0b14" stroke="#a78bfa"/>
+      <circle cx="0" r="10" fill="#0b0b14" stroke="url(#accent)"/>
+      <circle cx="44" r="10" fill="#0b0b14" stroke="#34d399"/>
+    </g>
+    <path d="M -44 72 Q 0 54 44 72" stroke="#64748b" stroke-width="2" stroke-dasharray="3 4"/>
+    <path d="M 0 22 V 72" stroke="#64748b" stroke-width="2"/>
+  </g>
+
+  <g font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <text x="80" y="170" font-size="58" font-weight="700" fill="#ffffff">provider-temporalcloud</text>
+    <rect x="82" y="194" width="140" height="5" rx="2.5" fill="url(#accent)"/>
+    <text x="80" y="246" font-size="26" fill="#cbd5e1">Manage Temporal Cloud namespaces, access and API keys</text>
+    <text x="80" y="282" font-size="26" fill="#cbd5e1">as Kubernetes resources with Crossplane</text>
+    <text x="80" y="340" font-size="15" fill="#94a3b8" letter-spacing="1.2">UNOFFICIAL COMMUNITY PROJECT · NOT ENDORSED BY TEMPORAL TECHNOLOGIES</text>
+  </g>
+</svg>

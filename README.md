@@ -1,5 +1,17 @@
 # provider-temporalcloud
 
+![provider-temporalcloud](docs/images/hero.svg)
+
+> [!IMPORTANT]
+> **Unofficial provider.** This is a community project. It is not made, approved, endorsed or
+> supported by Temporal Technologies, Inc. "Temporal" and "Temporal Cloud" are trademarks of their
+> owner and are used here only to describe what the provider manages. Use it at your own risk, and
+> contact Temporal support only about Temporal Cloud itself, not about this provider.
+
+> [!WARNING]
+> **Alpha.** Every kind is `v1alpha1` and has not yet been run against a live Temporal Cloud
+> account. Try it on a test account before relying on it.
+
 A [Crossplane](https://crossplane.io/) provider for [Temporal Cloud](https://temporal.io/cloud),
 generated with [Upjet](https://github.com/crossplane/upjet) from the
 [temporalio/temporalcloud](https://registry.terraform.io/providers/temporalio/temporalcloud) Terraform
